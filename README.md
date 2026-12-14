@@ -1,6 +1,6 @@
 # Mercedes-AMG G 63 · Exterior Studio
 
-[사이트 열기](https://g63-exterior-studio.anne22221.chatgpt.site/)
+[사이트 열기](https://irene0427-cmyk.github.io/mercedes-amg-g63/)
 
 메르세데스-AMG G 63의 외장, 실내, 주행 기술을 탐색하는 인터랙션 디자인 수업 프로젝트입니다.
 
