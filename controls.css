@@ -1,0 +1,101 @@
+.orbit{display:flex;align-items:center;gap:18px;width:min(90%,480px);margin:12px auto 0;color:#ccc}
+.orbit #bearing{text-align:right;font-size:13px}
+.orbit+.angles{margin-top:4px}
+body input[type=range],body #engineScrub{
+  --fill:0%;appearance:none;-webkit-appearance:none;border:0;border-radius:0;
+  height:44px;padding:0;margin:0;cursor:ew-resize;min-width:0;vertical-align:middle;
+  background:linear-gradient(90deg,#f2f2f3 var(--fill),#4e5053 var(--fill)) center/100% 2px no-repeat;
+}
+#orbitAngle{flex:1;background:linear-gradient(90deg,#f2f2f3 var(--fill),#505154 var(--fill)) center/100% 2px no-repeat,
+repeating-linear-gradient(90deg,#67696c 0 1px,transparent 1px calc(100% / 35)) center 30px/calc(100% - 13px) 4px no-repeat}
+body input[type=range]:focus-visible{outline:1px solid white;outline-offset:3px;border-radius:6px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:14px;height:14px;border:1px solid #fff;border-radius:50%;background:#fff;box-sizing:border-box;box-shadow:0 1px 5px #0009;transition:box-shadow .2s,transform .2s}
+input[type=range]:is(:hover,:focus-visible,:active)::-webkit-slider-thumb{box-shadow:0 0 0 6px #ffffff1a;transform:scale(1.13)}
+input[type=range]::-moz-range-thumb{appearance:none;-webkit-appearance:none;width:14px;height:14px;border:1px solid #fff;border-radius:50%;background:#fff;box-sizing:border-box;box-shadow:0 1px 5px #0009;transition:box-shadow .2s,transform .2s}
+input[type=range]:is(:hover,:focus-visible,:active)::-moz-range-thumb{box-shadow:0 0 0 6px #ffffff1a;transform:scale(1.13)}
+#guideToggle{margin-left:auto;flex:none;border:0;background:none;color:#ddd;font:500 12px system-ui;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#handGuide:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);background:#171819;border-radius:14px;padding:18px 0;margin-bottom:14px}
+#handGuide div{text-align:center;color:#bdbec0;font:400 clamp(11px,1vw,13px)/1.45 system-ui;word-break:keep-all;padding:0 3px}
+#handGuide div+div{border-left:1px solid #343538}
+#handGuide strong{display:block;color:white;font-size:14px;font-weight:600;margin:6px 0 2px}
+#handGuide svg{width:62px;display:block;margin:auto;stroke:white;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#handGuide circle{fill:#fff}
+@media(prefers-reduced-motion:no-preference){
+  .wave{animation:waveHand 1.7s ease-in-out infinite alternate}
+  .tip{animation:spreadTips 2s ease-in-out infinite}
+  .tip.other{animation-name:spreadOther}
+  #handGuide div:last-child circle{animation-direction:reverse}
+  #car{transition:transform .28s ease-out}
+}
+@keyframes waveHand{from{transform:translateX(-4px)}to{transform:translateX(8px)}}
+@keyframes spreadTips{0%,15%{transform:translate(11px,-7px)}75%,100%{transform:none}}
+@keyframes spreadOther{0%,15%{transform:translate(-11px,7px)}75%,100%{transform:none}}
+@media(max-width:520px){#handPanel:not([hidden]){gap:8px}#handPanel #handHint{font-size:13px}#handPanel #handHelp{font-size:11px}}
+
+/* Shared controls */
+:root{
+  --action-height:48px;
+  --control-height:44px;
+  --control-radius:8px;
+  --control-gap:8px;
+  --control-border:1px solid #ffffff40;
+  --control-face:550 14px/1.4 Inter,var(--reading-face);
+  --control-active:#f5f5f5;
+  --control-surface:#222326;
+}
+body :is(.buy,.selection-more .pill),
+body :is(#handButton,#explodeToggle,#engineZoom,.view-tools button,.studio-switch button,.angles button,#wheels button,#savedList button){
+  display:inline-flex;justify-content:center;align-items:center;box-sizing:border-box;
+  min-height:var(--control-height);padding:8px 18px;border-radius:var(--control-radius);
+  font:var(--control-face);letter-spacing:-.015em;white-space:nowrap;gap:var(--control-gap);
+  cursor:pointer;text-decoration:none;
+}
+body :is(.buy,.selection-more .pill){
+  min-height:var(--action-height);padding-inline:24px;font-size:15px;font-weight:600;
+}
+body .nav-links .buy{min-height:var(--control-height);padding-inline:18px;font-size:14px}
+body :is(.selection-more .pill,#handButton,#explodeToggle,#engineZoom,.view-tools button,#savedList button,#wheels button){
+  background:transparent;color:#f4f4f5;border:var(--control-border);
+}
+body #engineZoom{margin:8px 0 0}
+body :is(.studio-switch,.angles){
+  display:inline-flex;align-items:stretch;justify-content:center;flex-wrap:nowrap;
+  padding:4px;background:var(--control-surface);border-radius:calc(var(--control-radius) + 4px);gap:0;margin:0;
+}
+body :is(.viewerBar .studio-switch,.angles) button{
+  background:transparent;color:#c8c9cc;border:0;padding:6px 16px;min-width:62px;
+}
+body .viewerBar .studio-switch button{min-width:72px}
+.viewer-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:8px}
+.viewer-actions .view-tools,.save-actions{display:flex;align-items:center;justify-content:center;gap:var(--control-gap);margin:0}
+.viewer-actions .view-tools button{min-width:98px;padding-inline:14px}
+.save-actions{flex-wrap:wrap;justify-content:flex-start;gap:8px 16px}
+.config-panel .save-actions .text-link{margin:0;font:var(--control-face)}
+body :is(.seat-choice select,#buildName,.lab select){border-radius:var(--control-radius);min-height:var(--control-height);border:var(--control-border)}
+body :is(.circle,.end-controls button){
+  display:inline-flex;justify-content:center;align-items:center;padding:0;
+  width:var(--control-height);height:var(--control-height);border-radius:50%;border:var(--control-border);
+  color:#fff;background:#161719c9;font-size:18px;
+}
+body #filmBtn{font-size:14px}
+body :is(.circle,.end-controls button):disabled{opacity:.35;cursor:default}
+@media(hover:hover){
+  body :is(#handButton,#explodeToggle,#engineZoom,.angles button,.studio-switch button,.view-tools button,.circle,.end-controls button,.selection-more .pill,#savedList button,#wheels button):enabled:hover:not([aria-pressed=true]):not(.coupled),
+  body .selection-more .pill:hover{background:#ffffff1c;color:white;border-color:#ffffff9c}
+  body .buy:hover{background:#dfdfe0}
+}
+body :is(#handButton,#explodeToggle,#engineZoom,.viewerBar .studio-switch button,.angles button,.view-tools button,#wheels button)[aria-pressed=true],
+body #wheels button.coupled{background:var(--control-active);color:#111;border-color:transparent}
+@media(prefers-reduced-motion:no-preference){
+  body :is(button:not(.detail-pin button,.swatch),.buy,.selection-more .pill){transition:background-color .18s,color .18s,border-color .18s,opacity .18s}
+  body :is(.buy,.view-tools button,.circle,.end-controls button,#handButton,#explodeToggle):not(:disabled):active{opacity:.75}
+}
+@media(max-width:520px){
+  body .viewerBar .studio-switch button{min-width:56px;padding-inline:12px}
+  body #handButton{padding-inline:12px}
+  .viewer-actions{max-width:320px;margin-inline:auto;gap:var(--control-gap)}
+  .viewer-actions :is(.angles,.view-tools){width:100%;box-sizing:border-box}
+  .viewer-actions :is(.angles,.view-tools) button{flex:1}
+  body .nav-links .buy{padding-inline:14px}
+  body .hero-actions .buy{padding-inline:18px}
+}

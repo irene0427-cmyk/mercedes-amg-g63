@@ -1,0 +1,9 @@
+.reading-line{position:absolute;inset:auto 0 -1px;height:2px;background:#eee;transform:scaleX(0);transform-origin:left;pointer-events:none}
+.detail-pin{position:absolute;z-index:2}.pin-0{left:66%;top:48%}.pin-1{left:38%;top:25%}
+.detail-pin button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #fffc;border-radius:50%;background:#080808b8;color:#fff;font:300 25px/1 system-ui;cursor:pointer}
+.detail-pin button[aria-expanded=true]{background:#fff;color:#111}
+.detail-pin p{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(230px,42vw);margin:6px 0;padding:12px 15px;background:#101112f5;color:white;line-height:1.55;font-size:14px;text-wrap:pretty}
+.scrub-label{margin-top:24px;display:flex;align-items:center;justify-content:space-between;width:min(100%,280px);color:#ddd;font-size:14px}.scrub-label output{font-variant-numeric:tabular-nums}
+#engineScrub{display:block;width:min(100%,280px);margin:0;height:36px;accent-color:white;cursor:ew-resize}
+.detail-pin button,.detail-pin button[aria-expanded=true]{background:transparent;border:1.5px solid white;clip-path:circle(50%);box-shadow:none}
+.detail-pin button:focus-visible{border-width:3px}

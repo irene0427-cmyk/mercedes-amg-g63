@@ -1,0 +1,44 @@
+:root {
+  --gutter: max(clamp(22px, 6vw, 100px), calc((100vw - 1440px) / 2));
+  --chapter-space: clamp(80px, 9vw, 152px);
+  --heading-gap: clamp(32px, 4vw, 64px);
+  --reading-face: "MBK CorpoS", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+html { scroll-padding-top: 74px; }
+body { font-family: Inter, var(--reading-face); }
+.nav { height: 64px; }
+.nav-links { gap: clamp(18px, 2.3vw, 38px); }
+.nav-links a:not(.buy) { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; }
+.buy, .nav-links .buy {
+  box-sizing: border-box; min-height: 48px; padding: 0 24px; border-radius: 4px;
+  font: 600 .9375rem/1.35 Inter, var(--reading-face); letter-spacing: -.02em;
+}
+.nav-links .buy { min-height: 44px; padding-inline: 20px; font-size: .875rem; }
+.hero-actions, .purchase-actions { gap: 12px 24px; flex-wrap: wrap; }
+.text-link, .edit-choice { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .35em; }
+.hero h1 { letter-spacing: -.065em; margin: 6px 0 clamp(24px, 2.7vw, 44px); }
+.details, .chapter, .studio, .specs, .summary { padding-block: var(--chapter-space); }
+.details .heading, .studio .heading, .specs .heading, .summary .heading, .chapter h2 {
+  font: 600 clamp(2.125rem, 4.25vw, 4.75rem)/1.16 Inter, var(--reading-face);
+  letter-spacing: -.048em; text-wrap: balance; word-break: keep-all;
+}
+.details .heading, .studio .heading, .specs .heading, .chapter header { margin-bottom: var(--heading-gap); }
+.chapter header { max-width: 1440px; }
+.topic { margin-bottom: 12px; font-size: .9375rem; line-height: 1.5; }
+.chapter article p, .summary p, .copy p { font-size: 1rem; line-height: 1.75; letter-spacing: -.012em; }
+.history h3, .cabin-copy h3, .config-panel h3 { margin: 0; }
+.cabin-copy h3, .config-panel h3 { line-height: 1.35; letter-spacing: -.035em; }
+.chapter article p { margin-top: 12px; }
+.details .card, .stage, .cabin-grid figure img, .measure figure { border-radius: 6px; }
+.measure figcaption { padding: 16px 20px; line-height: 1.5; }
+.angles button, .pill, .circle, .more > summary, .lab > summary { min-height: 44px; }
+.circle { min-width: 44px; }
+:where(a,button,summary,input):focus-visible { outline: 2px solid white; outline-offset: 3px; }
+@media(max-width:760px) {
+  .nav { height: 56px; }
+  .nav-links a:not(.buy) { display: none; }
+  .nav-links .buy { padding-inline: 16px; }
+  .hero h1 { font-size: clamp(5rem, 23vw, 6.25rem); }
+  .cabin-copy article { padding-block: 24px; }
+  .purchase-actions, .hero-actions { column-gap: 18px; }
+}
